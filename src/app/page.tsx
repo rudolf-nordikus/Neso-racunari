@@ -2,7 +2,7 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import { JsonLd, faqSchema } from "@/lib/schema";
 import { cinjenice, cjenovnik, faqNaslovna, problemi } from "@/content/home";
-import { ProcessV4 } from "@/components/process-v4";
+import { ProcessFilm } from "@/components/process-film";
 import {
   ClientLogos,
   CtaBand,
@@ -87,8 +87,8 @@ export default function Home() {
         </ul>
       </Panel>
 
-      {/* KAKO RADI: scroll scena */}
-      <ProcessV4 />
+      {/* KAKO RADI: film koji vodi skrol (fazon remedy-agency.com) */}
+      <ProcessFilm />
 
       {/* CIJENE */}
       <Panel id="cijene" className="grid gap-8 px-5 py-12 md:grid-cols-[400px_1fr] md:gap-20 md:px-24 md:py-16">

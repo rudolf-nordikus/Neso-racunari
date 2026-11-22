@@ -16,16 +16,19 @@ import { NZ_PATH } from "@/lib/nz";
  *  5 Povratak    Berlingo se vraća, Nešo predaje laptop
  *  6 Radi        svi sretni, konfete
  *
- * 17.11.: scena živi u kartici "Mobilni tim u Sarajevu" (process-v4.tsx), 4 koraka kartice
- * pokrivaju 7 scena; napredak je prigušen pa klik na korak glatko premota radnju.
+ * 22.11.: film preko cijelog ekrana u fazonu remedy-agency.com (process-film.tsx): sticky 100svh,
+ * staklene kartice po sceni, segmentirana traka. Napredak je prigušen pa skok na korak glatko premota radnju.
  */
 
 export type SceneOptions = {
   canvas: HTMLCanvasElement;
   getProgress: () => number;
   steps: number;
-  /** Pomak kadra naviše (udio visine), da tekst preko dna kartice ne pokrije radnju. */
-  shiftY?: number;
+  /**
+   * Pomak kadra (udio širine/visine), čita se svaki frame: [x udesno, y naviše].
+   * Film preko cijelog ekrana gura radnju od teksta (desno na desktopu, gore na mobitelu).
+   */
+  offset?: (w: number, h: number) => [number, number];
   /** Odmak kamere (1 = kadar za cijeli ekran, više = šire za manju karticu). */
   zoom?: number;
 };
@@ -51,7 +54,7 @@ const seg = (t: number, a: number, b: number) => ease(clamp((t - a) / (b - a)));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));
 
-export function mountProcessScene({ canvas, getProgress, steps, shiftY = 0, zoom = 1 }: SceneOptions) {
+export function mountProcessScene({ canvas, getProgress, steps, offset, zoom = 1 }: SceneOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -483,6 +486,21 @@ export function mountProcessScene({ canvas, getProgress, steps, shiftY = 0, zoom
   const camLook = new THREE.Vector3(...CAM[0][1]);
   const tmp = new THREE.Vector3();
   let distMul = 1;
+  let vw = 0;
+  let vh = 0;
+  let ox = NaN;
+  let oy = NaN;
+  function applyOffset() {
+    if (!offset || !vw || !vh) return;
+    const [fx, fy] = offset(vw, vh);
+    const nx = Math.round(-fx * vw);
+    const ny = Math.round(fy * vh);
+    if (nx === ox && ny === oy) return;
+    ox = nx;
+    oy = ny;
+    camera.setViewOffset(vw, vh, nx, ny, vw, vh);
+    camera.updateProjectionMatrix();
+  }
 
   function resize() {
     const w = canvas.clientWidth;
@@ -492,8 +510,11 @@ export function mountProcessScene({ canvas, getProgress, steps, shiftY = 0, zoom
     camera.aspect = w / h;
     distMul = camera.aspect < 1 ? 1.3 + (1 - camera.aspect) * 1.2 : camera.aspect > 2 ? 0.92 : camera.aspect < 1.2 ? 1.12 : 1;
     distMul *= zoom;
-    if (shiftY) camera.setViewOffset(w, h, 0, h * shiftY, w, h);
+    vw = w;
+    vh = h;
+    ox = oy = NaN;
     camera.updateProjectionMatrix();
+    applyOffset();
   }
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
@@ -700,6 +721,7 @@ export function mountProcessScene({ canvas, getProgress, steps, shiftY = 0, zoom
     camLook.set(damp(camLook.x, cl[0], 2.6, dt), damp(camLook.y, cl[1], 2.6, dt), damp(camLook.z, cl[2], 2.6, dt));
     camera.position.copy(camPos).sub(camLook).multiplyScalar(distMul).add(camLook);
     camera.lookAt(camLook);
+    applyOffset();
     renderer.render(scene, camera);
   }
   raf = requestAnimationFrame(frame);
