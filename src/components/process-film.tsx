@@ -8,11 +8,11 @@ import { Accent, CallButton, ICON, ViberButton, WRAP } from "./ui";
 
 /*
  * "Mobilni tim u Sarajevu": film koji vodi skrol, u fazonu remedy-agency.com.
- * Visoka sekcija, unutra sticky pozornica 100svh: three.js priča (process-scene.ts) preko
+ * Visoka sekcija, unutra sticky pozornica 100svh: three.js film sa laptopom (film-scene.ts) preko
  * cijelog ekrana, staklena uvodna kartica pa kartica po sceni, segmentirana traka, preskoči.
  *
- *   p: 0 ── UVOD ──┬── 7 × KORAK ──┬── KRAJ ── 1
- *   s:      0      0               7          7
+ *   p: 0 ── UVOD ──┬── 6 × KORAK ──┬── KRAJ ── 1
+ *   s:      0      0               6          6
  *
  * Skrol i na mobitelu i na desktopu. "Smanji animacije": mirna verzija bez pinovanja i WebGL-a.
  */
@@ -30,18 +30,17 @@ const seg = (x: number, a: number, b: number) => {
   return t * t * t * (t * (t * 6 - 15) + 10);
 };
 const stageCoord = (p: number) => clamp((p - INTRO) / STAGE_LEN, 0, N);
-/** -1 dok stoji uvod, inače 0..6. */
+/** -1 dok stoji uvod, inače 0..5. */
 const stageIndex = (p: number) => (p < INTRO * 0.75 ? -1 : Math.min(N - 1, Math.floor(stageCoord(p))));
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Nebo po sceni: kvar, poziv, dolazak, preuzimanje, servis, povratak, radi. */
+/** Nebo po koraku: kvar, poziv, preuzimanje, dijagnostika, popravka, povratak. */
 const NEBO = [
   "from-[#071a33] to-[#10335c]",
   "from-[#0b2342] to-[#1a4a80]",
   "from-[#0f3463] to-[#2a6bb5]",
-  "from-[#113a6d] to-[#3172c0]",
-  "from-[#0a1d36] to-[#12325c]",
-  "from-[#0f3463] to-[#2a6bb5]",
+  "from-[#0a1d36] to-[#163a66]",
+  "from-[#0b2342] to-[#1d4f8a]",
   "from-[#1b4f8f] to-[#3d8ae0]",
 ];
 
@@ -204,16 +203,14 @@ function FilmPinned() {
     if (!canvas) return;
     let disposed = false;
     let dispose: (() => void) | undefined;
-    import("./process-scene")
-      .then(({ mountProcessScene }) => {
+    import("./film-scene")
+      .then(({ mountFilmScene }) => {
         if (disposed) return;
         try {
-          dispose = mountProcessScene({
+          dispose = mountFilmScene({
             canvas,
-            steps: N,
-            zoom: 1.08,
             // scena sama prigušuje napredak, zato dobija sirovi skrol
-            getProgress: () => stageCoord(raw.current) / N,
+            getStage: () => stageCoord(raw.current),
             // desktop: radnja desno od teksta; mobitel: gore, iznad kartice (uvodna je viša)
             offset: (w) =>
               w >= 1024 ? [lerp(0.13, 0.17, clamp((w - 1024) / 600)), 0.02] : [0, lerp(0.24, 0.17, seg(smooth.current, 0, INTRO))],
@@ -248,7 +245,7 @@ function FilmPinned() {
   const sky = Math.max(0, stage);
 
   return (
-    <section ref={sectionRef} id="kako-radi" aria-labelledby="kako-radi-naslov" className="full-bleed relative h-[680vh] lg:h-[760vh]">
+    <section ref={sectionRef} id="kako-radi" aria-labelledby="kako-radi-naslov" className="full-bleed relative h-[600vh] lg:h-[680vh]">
       <div ref={pinRef} className="sticky top-0 h-[100svh] overflow-hidden bg-navy-900">
         {/* Nebo (mijenja se po sceni) */}
         {NEBO.map((c, i) => (
@@ -347,7 +344,7 @@ function FilmPinned() {
                   <span className="text-white">{pad(stage + 1)}</span> / {pad(N)}
                 </p>
               </div>
-              <ol className="grid grid-cols-7 gap-1.5 md:gap-2">
+              <ol className="grid grid-cols-6 gap-1.5 md:gap-2">
                 {prica.map((s, k) => (
                   <li key={s.kratko}>
                     <button
