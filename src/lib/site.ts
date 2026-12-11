@@ -24,7 +24,6 @@ export const site = {
   geo: { lat: 43.8486288, lng: 18.3881763 },
   openingHours: [{ days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], opens: "10:00", closes: "20:00" }],
   social: {
-    instagram: "https://www.instagram.com/nesoracunari/",
     googleMaps: "https://www.google.com/maps?cid=14935595647721055294",
   },
   googleAdsId: "AW-17600241018",

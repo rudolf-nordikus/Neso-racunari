@@ -1,9 +1,9 @@
 // Prave Google recenzije (Google Maps profil, preuzeto 16.11.2026.).
-// Ocjena 5,0 iz 13 recenzija. Dejanova recenzija je namjerno izostavljena (vlasnik).
+// Ocjena 5,0 iz 15 recenzija (provjereno 11.12.2026.). Dejanova recenzija je namjerno izostavljena (vlasnik).
 // Tekst je doslovan; ne uređivati sadržaj, samo birati koje se prikazuju.
 // naslovna: tri kratke recenzije na naslovnoj (Figma v5). istaknuto: duže, za podstranice.
 
-export const googleRating = { value: 5.0, count: 13, checked: "2026-11-16" } as const;
+export const googleRating = { value: 5.0, count: 15, checked: "2026-12-11" } as const;
 
 export const googleMapsUrl =
   "https://www.google.com/maps?cid=14935595647721055294";

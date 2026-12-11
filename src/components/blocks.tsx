@@ -229,14 +229,9 @@ export function Footer() {
             {site.street}, {site.city}
           </span>
           <span className="text-white/65">Preuzimanje na dogovorenom mjestu u cijelom Sarajevu</span>
-          <span className="flex gap-4">
-            <a href={site.social.instagram} target="_blank" rel="noopener">
-              Instagram
-            </a>
-            <a href={site.social.googleMaps} target="_blank" rel="noopener">
-              Google
-            </a>
-          </span>
+          <a href={site.social.googleMaps} target="_blank" rel="noopener">
+            Google recenzije
+          </a>
         </FooterCol>
       </div>
       <Image
