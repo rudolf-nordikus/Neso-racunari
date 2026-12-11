@@ -7,7 +7,7 @@ export const problemi = [
   { ikona: "ekran", naslov: "Puknut ekran", opis: "Svi brendovi i veličine.", cijena: "od 80 KM", href: "/servis-laptopa-sarajevo" },
   { ikona: "pregrijava", naslov: "Pregrijava se", opis: "Čišćenje i nova pasta.", cijena: "od 40 KM", href: "/blog/laptop-se-pregrijava" },
   { ikona: "virus", naslov: "Virus i reklame", opis: "Čišćenje bez gubitka podataka.", cijena: "od 60 KM", href: "/uklanjanje-virusa-sarajevo" },
-  { ikona: "printer", naslov: "Printer ne radi", opis: "Popravka i punjenje tonera.", cijena: "od 25 KM", href: "/servis-printera-sarajevo" },
+  { ikona: "printer", naslov: "Printer ne radi", opis: "Popravka i zamjenski toneri.", cijena: "od 30 KM", href: "/servis-printera-sarajevo" },
 ] as const;
 
 export const cinjenice = [
@@ -62,7 +62,7 @@ export const cjenovnik = [
   { naziv: "Čišćenje hladnjaka", cijena: "od 40 KM" },
   { naziv: "Instalacija Windowsa", cijena: "od 50 KM" },
   { naziv: "Uklanjanje virusa", cijena: "od 60 KM" },
-  { naziv: "Punjenje tonera", cijena: "od 25 KM" },
+  { naziv: "Zamjenski toner", cijena: "po modelu" },
 ] as const;
 
 export const faqNaslovna = [

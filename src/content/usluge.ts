@@ -177,21 +177,21 @@ export const usluge: Usluga[] = [
   {
     "slug": "servis-printera-sarajevo",
     "naziv": "Servis printera",
-    "h1": "Printeri: servis i punjenje tonera",
-    "acc": "servis i punjenje tonera",
+    "h1": "Printeri: servis i zamjenski toneri",
+    "acc": "servis i zamjenski toneri",
     "slika": "printer",
     "ikona": "printer",
-    "seoTitle": "Servis printera Sarajevo – Punjenje tonera i popravka",
-    "description": "Servis printera Sarajevo: punjenje tonera i kertridža, popravka laserskih i inkjet printera, zamjena valjaka i dijelova. Dolazimo na dogovoreno mjesto. Pozovite +387 61 336 599.",
-    "lead": "Trošite previše na tonere i kertridže? Servisiramo i punimo laserske i inkjet printere u Sarajevu. Na dogovorenom mjestu: preuzimamo, servisiramo i dostavljamo.",
+    "seoTitle": "Servis printera Sarajevo – Zamjenski toneri i popravka",
+    "description": "Servis printera Sarajevo: zamjenski toneri, popravka laserskih i inkjet printera, zamjena valjaka i dijelova. Dolazimo na dogovoreno mjesto. Pozovite +387 61 336 599.",
+    "lead": "Trošite previše na tonere? Imamo zamjenske tonere i servisiramo laserske i inkjet printere u Sarajevu. Na dogovorenom mjestu: preuzimamo, servisiramo i dostavljamo.",
     "kvarovi": [
       {
-        "naslov": "Punjenje tonera",
-        "opis": "Punjenje laserskih tonera za HP, Canon, Samsung, Lexmark, Brother i ostale brendove. Kvalitetni punjači: print kao od originalnog."
+        "naslov": "Zamjenski toneri",
+        "opis": "Zamjenski toneri za laserske printere. Javite model printera i kažemo vam da li ga imamo."
       },
       {
-        "naslov": "Punjenje kertridža",
-        "opis": "Punjenje inkjet kertridža za HP, Canon, Epson i Brother. Uštedite do 80% u odnosu na kupovinu novih originalnih kertridža."
+        "naslov": "Zamjena tonera",
+        "opis": "Toner donesemo na dogovoreno mjesto i odmah ga stavimo u printer."
       },
       {
         "naslov": "Popravka mehanike",
@@ -207,17 +207,13 @@ export const usluge: Usluga[] = [
       },
       {
         "naslov": "Savjet za uštedu",
-        "opis": "Pomažemo vam da odaberete pravo rješenje: koji printer štampa najjeftinije po stranici i da li se isplati punjenje ili novi printer."
+        "opis": "Pomažemo vam da odaberete pravo rješenje: koji printer štampa najjeftinije po stranici i da li se isplati zamjenski toner ili novi printer."
       }
     ],
     "cijene": [
       {
-        "naziv": "Punjenje laserskog tonera",
-        "cijena": "od 25 KM"
-      },
-      {
-        "naziv": "Punjenje inkjet kertridža",
-        "cijena": "od 10 KM"
+        "naziv": "Zamjenski toner",
+        "cijena": "po modelu"
       },
       {
         "naziv": "Čišćenje glave za štampu",
@@ -236,23 +232,19 @@ export const usluge: Usluga[] = [
         "cijena": "besplatno"
       }
     ],
-    "napomena": "Dijagnostika besplatna uz servis. Za tačnu cijenu punjenja vašeg modela: slobodno nazovite.",
+    "napomena": "Dijagnostika besplatna uz servis. Za cijenu tonera za vaš model: slobodno nazovite.",
     "faq": [
       {
-        "q": "Da li punite sve vrste tonera i kertridža?",
-        "a": "Da, punimo veliku većinu modela laserskih tonera i inkjet kertridža. Javite nam model printera i provjerimo odmah."
+        "q": "Imate li toner za moj printer?",
+        "a": "Javite nam model printera i provjerimo odmah."
       },
       {
-        "q": "Koliko traje punjenje tonera?",
-        "a": "Punjenje tonera obično je gotovo isti dan ili sutradan. Za kompleksnije popravke rok dogovaramo unaprijed."
-      },
-      {
-        "q": "Je li punjenje tonera loše za printer?",
-        "a": "Ne, uz pravilno punjenje i kvalitetni toner printer radi bez problema. Koristimo provjeren toner koji odgovara specifikacijama vašeg modela."
+        "q": "Da li zamjenski toner šteti printeru?",
+        "a": "Ne, ako odgovara modelu printera. Zato prvo provjerimo model."
       },
       {
         "q": "Radite li s korporativnim korisnicima?",
-        "a": "Da, nudimo redovno održavanje i punjenje printera za firme s više uređaja. Dogovorimo okvirni servisni paket po povoljnijim uvjetima."
+        "a": "Da, nudimo redovno održavanje printera i zamjenske tonere za firme s više uređaja. Dogovorimo okvirni servisni paket po povoljnijim uvjetima."
       }
     ]
   },
